@@ -6,7 +6,7 @@ from common.routing import LoggingRoute
 from common.exceptions import register_exception_handlers
 from common.logging import configure_logging, get_logger
 from common.middleware import RequestLoggingMiddleware
-
+from commerce.routes.products import router as product_router
 from commerce.config import get_settings
 from commerce.database import close_database
 from commerce.routes.health import router as health_router
@@ -70,6 +70,7 @@ def create_app() -> FastAPI:
 
     app.include_router(health_router)
     app.include_router(customer_router)
+    app.include_router(product_router)
 
     @app.get("/")
     def root():

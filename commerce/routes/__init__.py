@@ -1,0 +1,1 @@
+from commerce.routes.products import router as product_router
