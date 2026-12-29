@@ -1,22 +1,54 @@
+
 from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
+from common.routing import LoggingRoute
+from common.exceptions import register_exception_handlers
+from common.logging import configure_logging, get_logger
+from common.middleware import RequestLoggingMiddleware
+
 from commerce.config import get_settings
 from commerce.database import close_database
 from commerce.routes.health import router as health_router
 
+
+logger = get_logger(__name__)
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+
     settings = app.state.settings
-    print(f"Starting {settings.app_name}")
-    print(f"Environment: {settings.environment}")
+
+    logger.info("NovaCart application started")
+
+    logger.info(
+        "Environment: %s",
+        settings.environment,
+    )
+
     try:
         yield
+
     finally:
+
         close_database()
-        print(f"Shutting down {settings.app_name}")
+
+        logger.info(
+            "NovaCart application shutting down"
+        )
+
 
 def create_app() -> FastAPI:
+
     settings = get_settings()
+
+    configure_logging(
+    service_name=settings.app_name,
+    log_level=settings.log_level,
+    log_format=settings.log_format,
+    )
+
     app = FastAPI(
         title=settings.app_name,
         description=(
@@ -24,18 +56,30 @@ def create_app() -> FastAPI:
             "for ResolveAI"
         ),
         version=settings.app_version,
-        debug=settings.debug,
+        debug=False,
         lifespan=lifespan,
     )
+    app.router.route_class = LoggingRoute
     app.state.settings = settings
+
+    app.add_middleware(
+        RequestLoggingMiddleware
+    )
+
+    register_exception_handlers(app)
+
     app.include_router(health_router)
+
     @app.get("/")
     def root():
+
         return {
             "service": settings.app_name,
             "version": settings.app_version,
             "status": "running",
         }
+
     return app
+
 
 app = create_app()

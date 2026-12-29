@@ -19,6 +19,14 @@ class Settings(BaseSettings):
     ] = "development"
 
     debug: bool = False
+    log_level: Literal[
+    "DEBUG",
+    "INFO",
+    "WARNING",
+    "ERROR",
+    "CRITICAL",
+    ] = "INFO"
+    log_format: Literal["console", "json"] = "console"
     database_url: SecretStr
 
     model_config = SettingsConfigDict(
