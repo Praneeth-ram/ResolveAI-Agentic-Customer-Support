@@ -1,6 +1,6 @@
 
 from contextlib import asynccontextmanager
-
+from commerce.routes.customers import router as customer_router
 from fastapi import FastAPI
 from common.routing import LoggingRoute
 from common.exceptions import register_exception_handlers
@@ -69,6 +69,7 @@ def create_app() -> FastAPI:
     register_exception_handlers(app)
 
     app.include_router(health_router)
+    app.include_router(customer_router)
 
     @app.get("/")
     def root():
