@@ -1,37 +1,103 @@
+
+# ==============================
 # Python
+# ==============================
 __pycache__/
 *.py[cod]
+*$py.class
 *.egg-info/
+.eggs/
+build/
+dist/
 
-# Virtual environment
+# ==============================
+# Virtual environments
+# ==============================
 .venv/
+venv/
+env/
 
-# Environment variables
+# ==============================
+# Environment variables and secrets
+# ==============================
 .env
 .env.*
 !.env.example
+*.pem
+*.key
+secrets/
 
-# Testing
+# ==============================
+# Testing and code quality
+# ==============================
 .pytest_cache/
+.ruff_cache/
+.mypy_cache/
 .coverage
+.coverage.*
 htmlcov/
 
-# Linting
-.ruff_cache/
-
-# IDE
+# ==============================
+# IDE and editor
+# ==============================
 .vscode/
 .idea/
+*.swp
 
-# AI model weights
-*.gguf
-*.safetensors
-*.onnx
+# ==============================
+# Database files and backups
+# ==============================
+*.db
+*.sqlite
+*.sqlite3
+*.dump
+*.backup
+backups/
 
-# Runtime files
+# ==============================
+# Logs
+# ==============================
 logs/
 *.log
 
-# Operating system
+# ==============================
+# AI models and cache
+# ==============================
+*.gguf
+*.safetensors
+*.onnx
+*.pt
+*.pth
+*.ckpt
+.cache/
+model_cache/
+huggingface_cache/
+qdrant_storage/
+
+# ==============================
+# Frontend
+# ==============================
+node_modules/
+.next/
+.vite/
+coverage/
+*.tsbuildinfo
+
+# ==============================
+# Jupyter notebooks
+# ==============================
+.ipynb_checkpoints/
+
+# ==============================
+# Temporary files
+# ==============================
+tmp/
+temp/
+*.tmp
+
+# ==============================
+# Operating system files
+# ==============================
 .DS_Store
 Thumbs.db
+Desktop.ini
