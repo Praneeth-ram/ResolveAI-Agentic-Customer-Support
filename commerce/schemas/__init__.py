@@ -7,3 +7,16 @@ from commerce.schemas.product import (
     ProductFilter,
     ProductListResponse,
 )
+
+from commerce.schemas.inventory import (
+    InventoryCreate,
+    InventoryUpdate,
+    InventoryRestock,
+    InventoryAdjustment,
+    InventoryReserve,
+    InventoryRelease,
+    InventoryDeduct,
+    InventoryResponse,
+    InventoryFilter,
+    InventoryListResponse,
+)

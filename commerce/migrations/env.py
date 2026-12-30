@@ -6,7 +6,8 @@ from alembic import context
 from commerce.config import get_settings
 from commerce.database import Base, engine
 from commerce.models import Customer
-
+from commerce.models.product import Product
+from commerce.models.inventory import Inventory
 
 config = context.config
 
