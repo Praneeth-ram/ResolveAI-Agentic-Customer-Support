@@ -6,6 +6,8 @@ from commerce.models.order_item import OrderItem
 from commerce.models.order_status_history import OrderStatusHistory
 from commerce.models.payment import Payment
 from commerce.models.payment_status_history import PaymentStatusHistory
+from commerce.models.shipment import Shipment
+from commerce.models.shipment_status_history import ShipmentStatusHistory
 
 __all__ = [
     "Customer",
@@ -15,5 +17,7 @@ __all__ = [
     "OrderItem",
     "OrderStatusHistory",
     "Payments",
-    "PaymentStatusHistory"
+    "PaymentStatusHistory",
+    "Shipment",
+    "ShipmentStatusHistory",
 ]
