@@ -11,7 +11,7 @@ from commerce.config import get_settings
 from commerce.database import close_database
 from commerce.routes.health import router as health_router
 from commerce.routes.inventory import router as inventory_router
-
+from commerce.routes.orders import router as order_router
 
 logger = get_logger(__name__)
 
@@ -73,6 +73,7 @@ def create_app() -> FastAPI:
     app.include_router(customer_router)
     app.include_router(product_router)
     app.include_router(inventory_router)
+    app.include_router(order_router)
 
     @app.get("/")
     def root():

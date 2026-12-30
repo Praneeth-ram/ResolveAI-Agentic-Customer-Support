@@ -668,3 +668,102 @@ def deduct_inventory(
     )
 
     return inventory
+
+    # ==========================================
+# ORDER TRANSACTION INVENTORY FUNCTIONS
+# ==========================================
+
+def lock_inventory_by_product_id(
+    db: Session,
+    product_id: UUID,
+) -> Inventory:
+
+    statement = (
+        select(Inventory)
+        .where(
+            Inventory.product_id == product_id
+        )
+        .with_for_update()
+        .execution_options(populate_existing=True)
+    )
+
+    inventory = db.execute(
+        statement
+    ).scalar_one_or_none()
+
+    if inventory is None:
+
+        raise NotFoundError(
+            f"Inventory not found for product {product_id}"
+        )
+
+    return inventory
+
+
+def reserve_stock_for_order(
+    inventory: Inventory,
+    quantity: int,
+) -> None:
+
+    if quantity <= 0:
+
+        raise ConflictError(
+            "Reservation quantity must be positive"
+        )
+
+    if quantity > inventory.available_quantity:
+
+        raise ConflictError(
+            f"Insufficient available stock for "
+            f"product {inventory.product_id}"
+        )
+
+    inventory.reserved_quantity += quantity
+
+
+def release_stock_for_order(
+    inventory: Inventory,
+    quantity: int,
+) -> None:
+
+    if quantity <= 0:
+
+        raise ConflictError(
+            "Release quantity must be positive"
+        )
+
+    if quantity > inventory.reserved_quantity:
+
+        raise ConflictError(
+            "Insufficient reserved stock to release"
+        )
+
+    inventory.reserved_quantity -= quantity
+
+
+def deduct_stock_for_order(
+    inventory: Inventory,
+    quantity: int,
+) -> None:
+
+    if quantity <= 0:
+
+        raise ConflictError(
+            "Deduction quantity must be positive"
+        )
+
+    if quantity > inventory.reserved_quantity:
+
+        raise ConflictError(
+            "Insufficient reserved stock to deduct"
+        )
+
+    if quantity > inventory.stock_quantity:
+
+        raise ConflictError(
+            "Insufficient physical stock to deduct"
+        )
+
+    inventory.stock_quantity -= quantity
+
+    inventory.reserved_quantity -= quantity

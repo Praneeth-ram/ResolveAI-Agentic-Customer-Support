@@ -8,6 +8,9 @@ from commerce.database import Base, engine
 from commerce.models import Customer
 from commerce.models.product import Product
 from commerce.models.inventory import Inventory
+from commerce.models.order import Order
+from commerce.models.order_item import OrderItem
+from commerce.models.order_status_history import OrderStatusHistory
 
 config = context.config
 

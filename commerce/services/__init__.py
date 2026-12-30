@@ -19,3 +19,18 @@ from commerce.services.inventory import (
     release_inventory,
     deduct_inventory,
 )
+
+from commerce.services.order import (
+    create_order,
+    get_order_by_id,
+    get_order_by_number,
+    list_orders,
+    get_customer_orders,
+    get_order_items,
+    get_order_history,
+    confirm_order,
+    process_order,
+    ship_order,
+    deliver_order,
+    cancel_order,
+)
