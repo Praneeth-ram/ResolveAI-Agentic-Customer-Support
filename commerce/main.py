@@ -12,6 +12,7 @@ from commerce.database import close_database
 from commerce.routes.health import router as health_router
 from commerce.routes.inventory import router as inventory_router
 from commerce.routes.orders import router as order_router
+from commerce.routes.payments import router as payments_router
 
 logger = get_logger(__name__)
 
@@ -74,6 +75,7 @@ def create_app() -> FastAPI:
     app.include_router(product_router)
     app.include_router(inventory_router)
     app.include_router(order_router)
+    app.include_router(payments_router)
 
     @app.get("/")
     def root():
