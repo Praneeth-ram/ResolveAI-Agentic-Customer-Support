@@ -269,7 +269,7 @@ def _create_payment_record(
             existing_payment
         )
 
-    if order.order_status == OrderStatus.CANCELLED:
+    if order.status == OrderStatus.CANCELLED:
         _conflict(
             "Cannot initiate payment for a cancelled order."
         )
@@ -461,7 +461,7 @@ def process_payment(
         payment_id,
     )
 
-    if order.order_status == OrderStatus.CANCELLED:
+    if order.status == OrderStatus.CANCELLED:
         _conflict(
             "Cannot process payment for a cancelled order."
         )
@@ -469,7 +469,7 @@ def process_payment(
     if (
         payment.payment_method
         == PaymentMethod.CASH_ON_DELIVERY
-        and order.order_status != OrderStatus.DELIVERED
+        and order.status != OrderStatus.DELIVERED
     ):
         _conflict(
             "Cash on delivery can only be collected "
@@ -514,7 +514,7 @@ def simulate_payment(
     ):
         return PaymentResponse.model_validate(payment)
 
-    if order.order_status == OrderStatus.CANCELLED:
+    if order.status == OrderStatus.CANCELLED:
         _conflict(
             "Cannot complete payment for a cancelled order."
         )

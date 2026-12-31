@@ -20,6 +20,7 @@ dependencies = [
 
 [dependency-groups]
 dev = [
+    "faker>=40.83.0",
     "httpx>=0.29.0",
     "pytest>=9.2.0",
     "pytest-cov>=7.1.0",

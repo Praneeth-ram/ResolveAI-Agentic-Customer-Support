@@ -18,6 +18,7 @@ from commerce.routes.returns import router as returns_router
 from commerce.routes.refunds import router as refunds_router
 from commerce.routes.auth import router as auth_router
 from commerce.security import get_security_settings
+from commerce.routes.business import router as business_router
 
 logger = get_logger(__name__)
 
@@ -85,6 +86,7 @@ def create_app() -> FastAPI:
     app.include_router(returns_router)
     app.include_router(refunds_router)
     app.include_router(auth_router)
+    app.include_router(business_router)
 
     @app.get("/")
     def root():

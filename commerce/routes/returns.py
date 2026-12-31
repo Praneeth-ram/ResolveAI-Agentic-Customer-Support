@@ -28,11 +28,14 @@ from commerce.services.return_request import (
     list_return_requests,
     update_return_status,
 )
+
 from common.routing import LoggingRoute
+
 from commerce.dependencies.auth import (
     require_admin,
     require_support_write_access,
 )
+
 
 router = APIRouter(
     prefix="/api/v1/returns",
@@ -50,12 +53,10 @@ DatabaseSession = Annotated[
 ]
 
 
-@router.patch(
-    "/{return_id}/status",
+@router.post(
+    "",
     response_model=ReturnRequestResponse,
-    dependencies=[
-        Depends(require_admin),
-    ],
+    status_code=status.HTTP_201_CREATED,
 )
 def create_return_endpoint(
     payload: ReturnRequestCreate,
@@ -140,6 +141,9 @@ def get_return_endpoint(
 @router.patch(
     "/{return_id}/status",
     response_model=ReturnRequestResponse,
+    dependencies=[
+        Depends(require_admin),
+    ],
 )
 def update_return_status_endpoint(
     return_id: UUID,

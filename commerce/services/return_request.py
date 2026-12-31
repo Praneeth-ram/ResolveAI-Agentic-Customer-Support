@@ -171,7 +171,7 @@ def check_return_eligibility(
         order_id,
     )
 
-    if order.order_status != OrderStatus.DELIVERED:
+    if order.status != OrderStatus.DELIVERED:
 
         return ReturnEligibilityResponse(
             order_id=order.id,

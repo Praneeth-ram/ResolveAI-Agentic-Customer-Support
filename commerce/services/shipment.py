@@ -308,21 +308,21 @@ def _synchronize_order_status(
 
     if shipment_status == ShipmentStatus.SHIPPED:
 
-        if order.order_status != OrderStatus.CONFIRMED:
+        if order.status != OrderStatus.CONFIRMED:
             _conflict(
                 "Only confirmed orders can be shipped."
             )
 
-        order.order_status = OrderStatus.SHIPPED
+        order.status = OrderStatus.SHIPPED
 
     elif shipment_status == ShipmentStatus.DELIVERED:
 
-        if order.order_status != OrderStatus.SHIPPED:
+        if order.status != OrderStatus.SHIPPED:
             _conflict(
                 "Only shipped orders can be delivered."
             )
 
-        order.order_status = OrderStatus.DELIVERED
+        order.status = OrderStatus.DELIVERED
 
 
 def create_shipment(
@@ -336,7 +336,7 @@ def create_shipment(
         lock=True,
     )
 
-    if order.order_status != OrderStatus.CONFIRMED:
+    if order.status != OrderStatus.CONFIRMED:
         _conflict(
             "Shipment can only be created "
             "for a confirmed order."
@@ -543,7 +543,7 @@ def update_shipment_status(
         )
 
     if (
-        order.order_status == OrderStatus.CANCELLED
+        order.status == OrderStatus.CANCELLED
         and new_status != ShipmentStatus.CANCELLED
     ):
         _conflict(
@@ -625,7 +625,7 @@ def update_shipment_location(
 
     _validate_active_shipment(shipment)
 
-    if order.order_status == OrderStatus.CANCELLED:
+    if order.status == OrderStatus.CANCELLED:
         _conflict(
             "Cannot update shipment for a cancelled order."
         )
@@ -663,7 +663,7 @@ def update_delivery_estimate(
 
     _validate_active_shipment(shipment)
 
-    if order.order_status == OrderStatus.CANCELLED:
+    if order.status == OrderStatus.CANCELLED:
         _conflict(
             "Cannot update shipment for a cancelled order."
         )

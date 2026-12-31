@@ -44,8 +44,8 @@ from commerce.dependencies.auth import (
 )
 
 router = APIRouter(
-    prefix="/api/v1/payments",
-    tags=["Payments"],
+    prefix="/api/v1/shipments", 
+    tags=["Shipments"], 
     route_class=LoggingRoute,
     dependencies=[
         Depends(require_admin_write_access),
