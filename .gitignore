@@ -104,3 +104,6 @@ Desktop.ini
 
 # NovaCart generated seed reports
 commerce/seeds/reports/
+
+# API verification reports
+commerce/verification/reports/

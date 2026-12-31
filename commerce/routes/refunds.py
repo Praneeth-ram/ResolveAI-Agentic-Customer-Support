@@ -34,8 +34,7 @@ from commerce.services.refund import (
 )
 from common.routing import LoggingRoute
 from commerce.dependencies.auth import (
-    require_admin,
-    require_support_write_access,
+    require_admin_write_access,
 )
 
 router = APIRouter(
@@ -43,7 +42,7 @@ router = APIRouter(
     tags=["Refunds"],
     route_class=LoggingRoute,
     dependencies=[
-        Depends(require_support_write_access),
+        Depends(require_admin_write_access),
     ],
 )
 

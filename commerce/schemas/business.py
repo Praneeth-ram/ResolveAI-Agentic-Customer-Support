@@ -1,7 +1,7 @@
 from datetime import datetime, date
 from decimal import Decimal
 from uuid import UUID
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 from commerce.enums import (
     OrderStatus,
     PaymentStatus,
@@ -17,7 +17,7 @@ class BusinessOrderResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)
     id: UUID
     customer_id: UUID
-    order_status: OrderStatus
+    order_status: OrderStatus = Field(validation_alias="status")
     total_amount: Decimal
     created_at: datetime
     updated_at: datetime
