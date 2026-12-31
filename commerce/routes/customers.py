@@ -21,12 +21,18 @@ from commerce.schemas.customer import (
 )
 from commerce.services import customer as customer_service
 from common.routing import LoggingRoute
+from commerce.dependencies.auth import (
+    require_admin_write_access,
+)
 
 
 router = APIRouter(
     prefix="/api/v1/customers",
     tags=["Customers"],
     route_class=LoggingRoute,
+    dependencies=[
+    Depends(require_admin_write_access),
+    ],
 )
 
 

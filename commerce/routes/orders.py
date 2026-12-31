@@ -11,7 +11,9 @@ from fastapi import (
 )
 
 from sqlalchemy.orm import Session
-
+from commerce.dependencies.auth import (
+    require_admin_write_access,
+)
 from common.routing import LoggingRoute
 
 from commerce.database import get_db
@@ -47,6 +49,9 @@ router = APIRouter(
     prefix="/api/v1/orders",
     tags=["Orders"],
     route_class=LoggingRoute,
+    dependencies=[
+    Depends(require_admin_write_access),
+    ],
 )
 
 

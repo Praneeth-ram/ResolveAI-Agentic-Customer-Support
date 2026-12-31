@@ -27,12 +27,18 @@ from commerce.services.product import (
 )
 
 from common.routing import LoggingRoute
+from commerce.dependencies.auth import (
+    require_admin_write_access,
+)
 
 
 router = APIRouter(
     prefix="/api/v1/products",
     tags=["Products"],
     route_class=LoggingRoute,
+    dependencies=[
+    Depends(require_admin_write_access),
+    ],
 )
 
 

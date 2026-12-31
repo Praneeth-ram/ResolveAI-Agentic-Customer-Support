@@ -35,12 +35,18 @@ from commerce.services.payment import (
     simulate_payment,
 )
 from common.routing import LoggingRoute
+from commerce.dependencies.auth import (
+    require_admin_write_access,
+)
 
 
 router = APIRouter(
     prefix="/api/v1/payments",
     tags=["Payments"],
     route_class=LoggingRoute,
+    dependencies=[
+        Depends(require_admin_write_access),
+    ],
 )
 
 

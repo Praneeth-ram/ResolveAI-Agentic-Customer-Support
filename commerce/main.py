@@ -14,6 +14,10 @@ from commerce.routes.inventory import router as inventory_router
 from commerce.routes.orders import router as order_router
 from commerce.routes.payments import router as payments_router
 from commerce.routes.shipments import router as shipments_router
+from commerce.routes.returns import router as returns_router
+from commerce.routes.refunds import router as refunds_router
+from commerce.routes.auth import router as auth_router
+from commerce.security import get_security_settings
 
 logger = get_logger(__name__)
 
@@ -78,6 +82,9 @@ def create_app() -> FastAPI:
     app.include_router(order_router)
     app.include_router(payments_router)
     app.include_router(shipments_router)
+    app.include_router(returns_router)
+    app.include_router(refunds_router)
+    app.include_router(auth_router)
 
     @app.get("/")
     def root():
@@ -92,3 +99,4 @@ def create_app() -> FastAPI:
 
 
 app = create_app()
+get_security_settings()

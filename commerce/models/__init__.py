@@ -8,6 +8,9 @@ from commerce.models.payment import Payment
 from commerce.models.payment_status_history import PaymentStatusHistory
 from commerce.models.shipment import Shipment
 from commerce.models.shipment_status_history import ShipmentStatusHistory
+from commerce.models.return_request import ReturnRequest
+from commerce.models.refund import Refund
+from commerce.models.user import User
 
 __all__ = [
     "Customer",
@@ -20,4 +23,7 @@ __all__ = [
     "PaymentStatusHistory",
     "Shipment",
     "ShipmentStatusHistory",
+    "Request",
+    "ReturnRequest",
+    "User",
 ]

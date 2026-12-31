@@ -13,6 +13,8 @@ from commerce.models.order_item import OrderItem
 from commerce.models.order_status_history import OrderStatusHistory
 from commerce.models import Payment, PaymentStatusHistory
 from commerce.models import Shipment, ShipmentStatusHistory
+from commerce.models import ReturnRequest, Refund
+from commerce.models import User
 
 config = context.config
 

@@ -4,6 +4,9 @@ from uuid import UUID
 
 from fastapi import APIRouter, Depends, Query, status
 from sqlalchemy.orm import Session
+from commerce.dependencies.auth import (
+    require_admin_write_access,
+)
 
 from common.routing import LoggingRoute
 
@@ -43,6 +46,9 @@ router = APIRouter(
     prefix="/api/v1/inventory",
     tags=["Inventory"],
     route_class=LoggingRoute,
+    dependencies=[
+    Depends(require_admin_write_access),
+    ],
 )
 
 
